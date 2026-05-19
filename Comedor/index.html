@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cafetería - Pedidos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      line-height: 1.5;
+    }
+    section {
+      margin-bottom: 24px;
+      padding: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      max-width: 760px;
+    }
+    label {
+      display: block;
+      margin-bottom: 10px;
+    }
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-right: 12px;
+      padding: 10px 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+    th, td {
+      border: 1px solid #999;
+      padding: 8px;
+      text-align: left;
+    }
+    #cafeteria_mensaje {
+      margin-top: 10px;
+      font-weight: bold;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Cafetería/h1>
+  <p>Registre pedidos de empanadas y pastelitos, indique la cantidad y si desea jugo.</p>
+
+  <section id="pedido">
+    <h2>Registrar pedido</h2>
+    <form id="pedido_form">
+      <label>
+        Nombre del comensal:
+        <input type="text" id="pedido_nombre" placeholder="Ej: Elvis" />
+      </label>
+      <label>
+        Tipo de comida:
+        <select id="pedido_tipo">
+          <option value="empanada">Empanadas (Bs. 20 c/u)</option>
+          <option value="pastelito">Pastelitos (Bs. 10 c/u)</option>
+        </select>
+      </label>
+      <label>
+        Cantidad:
+        <input type="number" id="pedido_cantidad" min="1" value="1" />
+      </label>
+      <label>
+        <input type="checkbox" id="pedido_jugo" /> Quiero jugo (Bs. 5)
+      </label>
+      <button type="submit" id="pedido_btAceptar">Agregar pedido</button>
+      <button type="reset">Limpiar</button>
+    </form>
+  </section>
+
+  <section id="resumen">
+    <h2>Resumen del cafetín</h2>
+    <div>Empanadas restantes: <span id="cafeteria_lblStockEmpanadas">20</span></div>
+    <div>Pastelitos restantes: <span id="cafeteria_lblStockPastelitos">15</span></div>
+    <div>Jugos restantes: <span id="cafeteria_lblStockJugos">10</span></div>
+    <div>Dinero recibido: Bs. <span id="cafeteria_lblDineroRecibido">0</span></div>
+    <button id="cafeteria_btEjemplo">Cargar pedidos de ejemplo</button>
+    <div id="cafeteria_mensaje"></div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Comensal</th>
+          <th>Comida</th>
+          <th>Cantidad</th>
+          <th>Jugo</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody id="cafeteria_pedidos"></tbody>
+    </table>
+  </section>
+
+  <script type="module">
+    import Cl_cCafeteria from "./dist/controllers/Cl_cCafeteria.js";
+    import Cl_cPedido from "./dist/controllers/Cl_cPedido.js";
+    import Cl_vCafeteria from "./dist/views/Cl_vCafeteria.js";
+    import Cl_vPedido from "./dist/views/Cl_vPedido.js";
+
+    const vistaPedido = new Cl_vPedido();
+    const vistaCafeteria = new Cl_vCafeteria();
+    const controladorPedido = new Cl_cPedido(vistaPedido);
+
+    new Cl_cCafeteria(vistaCafeteria, controladorPedido);
+  </script>
+</body>
+
+</html>
